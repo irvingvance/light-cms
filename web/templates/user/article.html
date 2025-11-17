@@ -1,0 +1,13 @@
+{{template "base" .}}
+{{define "title"}}{{.Header}}{{end}}
+{{define "main"}}
+        <div class="single-article">
+            <div class="card">
+                <h2>{{.Header}}</h2>
+                <div class="content">
+                    <a href="#"><img class="header-image" src="{{.ImgPath}}" alt="404"></a>
+                    {{.Content}}
+                </div>
+            </div>
+        </div>
+{{end}}

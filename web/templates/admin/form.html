@@ -1,0 +1,41 @@
+{{template "base" .}}
+
+{{define "title"}}Редактирование статьи{{end}}
+
+{{define "main"}}
+    {{template "sidebar" .}}
+    <script src= "/static/scripts/jquery-3.7.1.min.js"> </script> 
+    <div id="admin-panel">
+        <div class="admin-input-form">
+            <form action="{{.Action}}" method="POST" enctype="multipart/form-data">
+                {{with .Card}}
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    {{if .ImgPath}}
+                    <img class="header-image" src="{{.ImgPath}}" alt="404">
+                    {{end}}
+                    <label>Изображение статьи</label>
+                    <input class="input-form" type="file" name="file" accept="image/png, image/jpeg">
+                    <label>Заголовок</label>
+                    <input class="input-form" type="text" name="header" value="{{.Header}}">
+                    <label>Содержание</label>
+                    <!-- <input class="input-form" type="text" name="content" id="text-area"> -->
+                    <textarea name="content" id="text-area" rows="20">{{.Content}}</textarea>
+                    <label>Дополнительные изображения (можно несколько)</label>
+                    <input type="file" id="addfile" accept="image/png, image/jpeg" onChange="upload(this)">
+                    <input class="input-form" id="save-button" type="submit" value="Сохранить">
+                    
+                {{end}}
+                <input id="csrf-field" type="hidden" name="CSRF" value="{{.CSRF}}">
+            </form>
+            {{if .Card.ID}}
+            <form action="/admin/delete" method="POST">
+                <input name="id" type="hidden" value="{{.Card.ID}}" method="POST">
+                <input class="input-form" id="delete-button" type="submit" value="Удалить">
+                <input type="hidden" name="CSRF" value="{{.CSRF}}">
+            </form>
+            {{end}}
+        </div>
+    </div>
+    <script src="/static/scripts/file.js"></script>
+
+{{end}}

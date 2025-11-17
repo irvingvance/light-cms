@@ -1,0 +1,16 @@
+{{template "base" .}}
+
+{{define "title"}}Вход{{end}}
+{{define "main"}}
+<div class="input-place">
+    
+    <form action="/singin" method="POST">
+        <div class="input-form">
+            <input class="input-form" name="username" type="text" placeholder="Логин">
+            <input class="input-form" name="password" type="password" placeholder="Пароль">
+            <input class="input-form" type="submit" value="Вход">
+        </div>
+    </form>
+
+</div>
+{{end}}

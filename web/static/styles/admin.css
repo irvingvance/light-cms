@@ -1,0 +1,59 @@
+#admin-panel {
+    display: flex;
+    justify-content: right;
+}
+
+#admin-list {
+    width: 70%;
+}
+
+.admin-input-form {
+    padding: 20px;
+    width: 70%;
+
+    /* width: 50%; */
+}
+
+.admin-input-form input {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#text-area {
+    width: 100%;
+}
+
+#sidebar {
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.2), 0 4px 20px 0 rgba(0, 0, 0, 0.19);
+    margin-top: 5%;
+    height: 50%;
+    position: fixed;
+    background-color: #303e45;
+    color: #fff;
+    padding: 10px;
+}
+
+#save-button {
+    background-color: #4caf50;
+}
+
+#delete-button {
+    background-color: #ff0f0fcb;
+}
+
+#change-password-form {
+    margin-top: 10%;
+}
+
+
+@media (max-width: 600px) {
+    #sidebar {
+        position: static;
+        margin-top: auto;
+    }
+}

@@ -1,0 +1,22 @@
+{{template "base" .}}
+{{define "title"}}Панель администратора{{end}}
+{{define "main"}}
+    {{template "sidebar" .}}
+    <div id="admin-panel">
+        <div id="admin-list">
+            {{range .Content}}
+                {{template "card" .}}
+            {{else}}
+                <div id="no-posts"><h3>Нет статей</h3></div>
+            {{end}}
+            <div class="bottom-links">
+                <div class="links">
+                    {{range .Pages}}
+                            <a href="/admin?page={{.}}">{{.}} </a>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+    </div>
+   
+{{end}}

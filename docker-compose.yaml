@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    networks:
+      - internal
+    volumes:
+      - "./web/uploads:/app/web/uploads"
+      - "./log:/app/log"
+    environment:
+      - DBUSER=${DBUSER}
+      - DBPASS=${DBPASS}
+      - DBADDR=${DBADDR}
+  db:
+    image: mysql
+    restart: always
+    networks:
+      - internal
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DBPASS}
+      - MYSQL_DATABASE=webapp
+    volumes:
+      - "data:/var/lib/mysql"
+
+volumes:
+  data:
+
+networks:
+  internal:

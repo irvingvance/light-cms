@@ -1,0 +1,22 @@
+{{template "base" .}}
+
+{{define "title"}}Все статьи{{end}}
+
+{{define "main"}}
+    {{if .Content}}
+    <div id="list">
+        {{range .Content}}
+                {{template "card" .}}
+        {{end}}
+    </div>
+    <div class="bottom-links">
+        <div class="links">
+        {{range .Pages}}
+                <a href="/all?page={{.}}">{{.}} </a>
+        {{end}}
+        </div>
+    </div>
+    {{else}}
+    <div id="no-posts"><h3>Нет статей</h3></div>
+    {{end}}
+{{end}}

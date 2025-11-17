@@ -1,0 +1,8 @@
+{{define "card"}}
+<div class="card" id="preview">
+    <a href="/admin/edit?id={{.ID}}">Редактировать</a>
+    <a href="/view?id={{.ID}}"><img class="header-image" src="{{.ImgPath}}" alt="404"></a>
+    <h3>{{.Header}}</h3>
+    <!-- <p>{{.Content}}</p> -->
+</div>
+{{end}}
