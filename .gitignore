@@ -1,0 +1,6 @@
+.vscode/
+web/uploads/*
+!web/uploads/index.html
+tests/
+.env
+tools/*.sql
